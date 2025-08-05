@@ -1058,7 +1058,7 @@ rec_db_query (rec_db_t     db,
       /* This query is a request for the value of several aggregates,
          with no grouping.  This means that the resulting rset will
          contain one record containing the evaluation of the
-         aggregates.  This is peformed by invoking rec_db_process_fex
+         aggregates.  This is performed by invoking rec_db_process_fex
          with a NULL record.  */
 
       rec_record_t record = rec_db_process_fex (db, rset, NULL, fex);

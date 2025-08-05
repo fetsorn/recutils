@@ -220,7 +220,7 @@ rec_decrypt (char   *in,
      of the sequence.  */
 
   /* If there no padding added in the encryption stage, the data and
-     CRC fills the output buffer. This means that strlen (*out) would
+     CRC fills the output buffer. This means that strnlen (*out) would
      fail, because it might buffer over-run.  */
   size_t outlen = strnlen (*out, *out_size);
 
@@ -325,7 +325,7 @@ rec_encrypt_field (rec_field_t field,
                  field_value_base64,
                  base64_size);
 
-  /* Prepennd "encrypted-".  */
+  /* Prepend "encrypted-".  */
   aux = malloc (strlen (field_value_base64)
                 + strlen (REC_ENCRYPTED_PREFIX) + 1);
   memcpy (aux,

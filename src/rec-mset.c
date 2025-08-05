@@ -163,8 +163,8 @@ rec_mset_iter_mset2gl (rec_mset_list_iter_t mset_iter)
   return list_iter;
 }
 
-/* Create a new element to be stored in a given mset, of the givent
-   type, and return it.  NULL is returned if there is no enough memory
+/* Create a new element to be stored in a given mset, of the given
+   type, and return it.  NULL is returned if there is not enough memory
    to perform the operation.  */
 
 static rec_mset_elem_t
@@ -495,7 +495,7 @@ rec_mset_insert_at (rec_mset_t mset,
   node = NULL;
 
   /* Create the mset element to insert in the gl_list, returning NULL
-     if there is no enough memory.  */
+     if there is not enough memory.  */
 
   elem = rec_mset_elem_new (mset, type, data);
   if (!elem)
@@ -577,7 +577,7 @@ rec_mset_insert_after (rec_mset_t mset,
   gl_list_node_t node;
 
   /* Create the mset element to insert in the gl_list, returning NULL
-     if there is no enough memory.  */
+     if there is not enough memory.  */
 
   new_elem = rec_mset_elem_new (mset, type, data);
   if (!new_elem)
@@ -797,7 +797,7 @@ rec_mset_add_sorted (rec_mset_t mset,
   gl_list_node_t node;
 
   /* Create the mset element to insert in the gl_list, returning NULL
-     if there is no enough memory.  */
+     if there is not enough memory.  */
 
   elem = rec_mset_elem_new (mset, type, data);
   if (!elem)

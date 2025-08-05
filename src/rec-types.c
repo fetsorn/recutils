@@ -823,7 +823,7 @@ rec_type_new (const char *str)
   new = malloc (sizeof (struct rec_type_s));
   if (!new)
     goto exit;
-  new->name = NULL; /* Newly created types are anonyous. */
+  new->name = NULL; /* Newly created types are anonymous. */
   new->size = 0;
 
   rec_skip_blanks (&p);

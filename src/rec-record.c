@@ -132,7 +132,7 @@ rec_record_new (void)
 
       /* Create the multi-set that will hold the elements of the
          record.  Note that the order in which the types are
-         registered is significative.  If you change the order please
+         registered is significant.  If you change the order please
          update the MSET_FIELD and MSET_COMMENT constants in
          rec.h.  */
 

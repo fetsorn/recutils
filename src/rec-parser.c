@@ -51,7 +51,7 @@ struct rec_parser_s
   FILE *in_file;          /* File stream used by the parser.  */
   const char *in_buffer;  /* Buffer used by the parser.  */
   size_t in_size;         /* Length of in_buffer. */
-  const char *p;          /* Pointer to the next unreaded character in
+  const char *p;          /* Pointer to the next unread character in
                              in_buffer */
   char *source;
 

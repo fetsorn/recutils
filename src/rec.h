@@ -103,7 +103,7 @@ typedef int rec_mset_type_t;
 /*************** Creating and destroying multi-sets *****************/
 
 /* Create a new empty multi-set and return a reference to it.  NULL is
-   returned if there is no enough memory to complete the
+   returned if there is not enough memory to complete the
    operation.  */
 
 rec_mset_t rec_mset_new (void);
@@ -117,7 +117,7 @@ void rec_mset_destroy (rec_mset_t mset);
 /* Create a copy of a multi-set and return a reference to it.  This
    operation performs a deep copy using the user-provided callback to
    duplicate the elements stored in the set.  NULL is returned if
-   there is no enough memory to complete the operation.  */
+   there is not enough memory to complete the operation.  */
 
 rec_mset_t rec_mset_dup (rec_mset_t mset);
 
@@ -197,7 +197,7 @@ rec_mset_elem_t rec_mset_append (rec_mset_t       mset,
 /* Add some given data to a mset.  The position where the new element
    is inserted depends on the sorting criteria implemented by the
    compare_fn callback for the element type.  The function returns the
-   newly created element, or NULL if there was no enough memory to
+   newly created element, or NULL if there was not enough memory to
    perform the operation.  */
 
 rec_mset_elem_t rec_mset_add_sorted (rec_mset_t       mset,
@@ -281,7 +281,7 @@ bool rec_mset_elem_equal_p (rec_mset_elem_t elem1, rec_mset_elem_t elem2);
 
 /* Create a copy of the data stored in a mset element and return a
    reference to it. This uses the user-provided callback to duplicate
-   the data.  NULL is returned if there is no enough memory to
+   the data.  NULL is returned if there is not enough memory to
    complete the operation.  */
 
 void *rec_mset_elem_dup_data (rec_mset_elem_t elem);
@@ -405,7 +405,7 @@ enum rec_std_field_e
 /******************* Field name utilities **********************/
 
 /* Determine whether two given strings contain the same field name.
-   Note that this function does not check wheter the strings actually
+   Note that this function does not check whether the strings actually
    contain valid field names.  */
 
 bool rec_field_name_equal_p (const char *name1, const char *name2);
@@ -414,7 +414,7 @@ bool rec_field_name_equal_p (const char *name1, const char *name2);
 
 bool rec_field_name_p (const char *str);
 
-/* Normalise a field name.  Any non alphanumeric character, including
+/* Normalise a field name.  Any non alphanumeric characters, including
    '_', '-' and '%', are transformed into '_'.  This function returns
    NULL if there is not enough memory to perform the operation.  */
 
@@ -690,7 +690,7 @@ void rec_type_reg_destroy (rec_type_reg_t reg);
    name already exists in the registry then it gets replaced.  */
 void rec_type_reg_add (rec_type_reg_t reg, rec_type_t type);
 
-/* Insert a new type in the type registry as a synonim of another
+/* Insert a new type in the type registry as a synonym of another
    type.  If a type with the same name already exists in the registry
    then it gets replaced.  */
 void rec_type_reg_add_synonym (rec_type_reg_t reg, const char *type_name,
@@ -713,7 +713,7 @@ typedef struct rec_field_s *rec_field_t;
 /*************** Creating and destroying fields *****************/
 
 /* Create a new field and return a reference to it.  NULL is returned
-   if there is no enough memory to perform the operation.  */
+   if there is not enough memory to perform the operation.  */
 
 rec_field_t rec_field_new (const char *name, const char *value);
 
@@ -724,14 +724,14 @@ void rec_field_destroy (rec_field_t field);
 
 /* Create a copy of a field and return a reference to it.  This
    operation performs a deep copy of the contents of the field.  NULL
-   is returned if there is no enough memory to perform the
+   is returned if there is not enough memory to perform the
    operation.  */
 
 rec_field_t rec_field_dup (rec_field_t field);
 
 /******************** Comparing fields  ****************************/
 
-/* Determine wether two given fields are equal (i.e. they have equal
+/* Determine whether two given fields are equal (i.e. they have equal
    names but possibly different values).  */
 
 bool rec_field_equal_p (rec_field_t field1, rec_field_t field2);
@@ -824,7 +824,7 @@ int rec_field_mark (rec_field_t field);
 /********************* Transformations in fields ********************/
 
 /* Get the textual representation of a field and make it a comment
-   variable.  This function returns NULL if there is no enough memory
+   variable.  This function returns NULL if there is not enough memory
    to perform the operation.  */
 
 rec_comment_t rec_field_to_comment (rec_field_t field);
@@ -843,7 +843,7 @@ typedef struct rec_record_s *rec_record_t;
 /* Record mset types.  Note that the following constants are relying
    on the fact the multi-sets assign consecutive type ids starting
    with 1.  This is done this way for performance reasons, but it
-   means that this constants must be ajusted in case the order in
+   means that these constants must be adjusted in case the order in
    which the types are registered in rec_record_new changes.  */
 
 #define MSET_FIELD   1
@@ -852,7 +852,7 @@ typedef struct rec_record_s *rec_record_t;
 /*************** Creating and destroying records *****************/
 
 /* Create a new empty record and return a reference to it.  NULL is
-   returned if there is no enough memory to perform the operation.  */
+   returned if there is not enough memory to perform the operation.  */
 
 rec_record_t rec_record_new (void);
 
@@ -864,7 +864,7 @@ void rec_record_destroy (rec_record_t record);
 
 /* Create a copy of a record and return a reference to it.  This
    operation performs a deep copy of the contained fields and
-   comments.  NULL is returned if there is no enough memory to perform
+   comments.  NULL is returned if there is not enough memory to perform
    the operation.  */
 
 rec_record_t rec_record_dup (rec_record_t record);
@@ -984,20 +984,20 @@ bool rec_record_contains_field (rec_record_t record, const char *field_name, con
 
 bool rec_record_field_p (rec_record_t record, const char *field_name);
 
-/* Return the number of fields name after a given field name stored in
+/* Return the number of field names after a given field name stored in
    a record.  */
 
 size_t rec_record_get_num_fields_by_name (rec_record_t record,
                                           const char *field_name);
 
-/* Return the Nth field named after the given field name in a record.
+/* Return the Nth field name after the given field name in a record.
    This function returns NULL if there is no such a field.  */
 
 rec_field_t rec_record_get_field_by_name (rec_record_t record,
                                           const char *field_name,
                                           size_t n);
 
-/* Remove the Nth field named after the given field name in a
+/* Remove the Nth field name after the given field name in a
    record.  */
 
 void rec_record_remove_field_by_name (rec_record_t record,
@@ -1018,7 +1018,7 @@ void rec_record_set_container (rec_record_t record, void *container);
 /********************* Transformations in records *******************/
 
 /* Get the textual representation of a record and make it a comment
-   variable.  This function returns NULL if there is no enough memory
+   variable.  This function returns NULL if there is not enough memory
    to perform the operation.  */
 
 rec_comment_t rec_record_to_comment (rec_record_t record);
@@ -1077,7 +1077,7 @@ typedef struct rec_sex_s *rec_sex_t;
 /************ Creating and destroying record sets **************/
 
 /* Create a new empty record set and return a reference to it.  NULL
-   is returned if there is no enough memory to perform the
+   is returned if there is not enough memory to perform the
    operation.  */
 
 rec_rset_t rec_rset_new (void);
@@ -1090,7 +1090,7 @@ void rec_rset_destroy (rec_rset_t rset);
 
 /* Create a copy of a record set and return a reference to it.  This
    operation performs a deep copy of the contained records and
-   comments.  NULL is returned if there is no enough memory to perform
+   comments.  NULL is returned if there is not enough memory to perform
    the operation.  */
 
 rec_rset_t rec_rset_dup (rec_rset_t rset);
@@ -1125,9 +1125,9 @@ rec_record_t rec_rset_descriptor (rec_rset_t rset);
 
 /* Set a new record descriptor for a given record set.  If there was
    previously a record descriptor in the rset then it is destroyed.
-   This function performs all the requires updates to the semantics
+   This function performs all the required updates to the semantics
    associated with record sets, such as the type registry, size
-   constraints, etc.  If RECORD is NULL then the record set wont
+   constraints, etc.  If RECORD is NULL then the record set won't
    feature a record descriptor.  */
 
 void rec_rset_set_descriptor (rec_rset_t rset, rec_record_t record);
@@ -1159,7 +1159,7 @@ char *rec_rset_type (rec_rset_t rset);
 
 /* Set the type name of a record set.  If there was not a record
    descriptor in the rset then it is created with a single %rec field.
-   In case there was an existing descriptor in the rset then it is
+   If there was an existing descriptor in the rset then it is
    updated to reflect the new name.  */
 
 void rec_rset_set_type (rec_rset_t rset, const char *type);
@@ -1200,7 +1200,7 @@ size_t rec_rset_max_records (rec_rset_t rset);
 
 size_t rec_rset_num_sex_constraints (rec_rset_t rset);
 
-/* Return a given sex constraint defined in a record sex.  The
+/* Return a given sex constraint defined in a record set.  The
    provided index must be between 0 and the value returned by
    rec_rset_num_sex_constraints - 1.  */
 
@@ -1245,7 +1245,7 @@ bool rec_rset_field_confidential_p (rec_rset_t rset, const char *field_name);
 
 char *rec_rset_source (rec_rset_t rset);
 
-/* Set  an orderd  set of  of field  names that  will be  used as  the
+/* Set  an ordered  set of  of field  names that  will be  used as  the
    sorting  criteria for  a record  set.   The field  names will  take
    precedence to any other way to define the sorting criteria, such as
    the %sort  special field in  the record descriptor.   This function
@@ -1304,7 +1304,7 @@ typedef struct rec_db_s *rec_db_t;
 
 typedef struct rec_aggregate_reg_s *rec_aggregate_reg_t;
 
-/************ Creating and destrying databases *********************/
+/************ Creating and destroying databases *********************/
 
 /* Create a new empty database and return it.  This function returns
    NULL if there is not enough memory to perform the operation.  */
@@ -1356,7 +1356,7 @@ bool rec_db_remove_rset (rec_db_t db, size_t position);
 bool rec_db_type_p (rec_db_t db, const char *type);
 
 /* Get the rset with the given type from db.  This function returns
-NULL if there is no a record set having that type.  */
+NULL if there is no record set having that type.  */
 
 rec_rset_t rec_db_get_rset_by_type (rec_db_t db, const char *type);
 
@@ -1766,7 +1766,7 @@ bool rec_db_delete (rec_db_t     db,
       case-insensitive.  If FALSE any string operation will be
       case-sensitive.
 
-   This function return s'false' if there is not enough memory to
+   This function returns 'false' if there is not enough memory to
    perform the operation.
 */
 
@@ -1896,7 +1896,7 @@ bool rec_parse_field (rec_parser_t parser, rec_field_t *field);
 bool rec_parse_record (rec_parser_t parser, rec_record_t *record);
 
 /* Parse a record from a string and return it.  This function builds
-   up an ephimeral parser internally in order to do the parsing.  This
+   up an ephemeral parser internally in order to do the parsing.  This
    function returns NULL if a parse error is found.  */
 
 rec_record_t rec_parse_record_str (const char *str);
